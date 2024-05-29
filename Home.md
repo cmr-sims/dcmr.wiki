@@ -132,10 +132,12 @@ Set up a Python virtual environment on the computer or cluster you are running o
   * `dcmr-plan-fit peers v5 loc,use,loc-use none --sublayers -t 0.000010 -n 5 -r 50`
   * `dcmr-plan-fit peers v5 loc-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -r 50`
   * `dcmr-plan-fit peers v5 loc-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -r 50 -f B_enc_use=1,B_rec_use=1,B_enc_use=1-B_rec_use=1`
+  * `dcmr-plan-fit peers v5 loc use --sublayers -n 5 -t 0.000010 -r 50`
 * Print commands to run cross-validation for model comparison
   * `dcmr-plan-xval peers v5 loc,use,loc-use none --sublayers -t 0.000010 -n 5 -k session`
   * `dcmr-plan-xval peers v5 loc-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -k session`
   * `dcmr-plan-xval peers v5 loc-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -k session -f B_enc_use=1,B_rec_use=1,B_enc_use=1-B_rec_use=1`
+  * `dcmr-plan-xval peers v5 loc use --sublayers -n 5 -t 0.000010 -k session`
 * Plot fitted behavior
   * Run `sim4_model_fit.ipynb`
 * Plot model comparison
