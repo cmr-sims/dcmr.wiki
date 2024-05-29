@@ -108,7 +108,7 @@ Set up a Python virtual environment on the computer or cluster you are running o
   * EEG pattern classification cross-validation to get classifier evidence for each category on each trial:
     * `dcmr-decode-eeg dcmr/cfr/eeg/study_patterns/export dcmr/cfr/eeg/decode/logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
   * Context pattern classification based on USE sublayer (including the same events included in the EEG data):
-    * `dcmr-decode-context dcmr/cfr/cfr_eeg_mixed.csv dcmr/cfr/cfr_patterns.hdf5 dcmr/cfr/fits/v5/cmrs_fcf-loc-cat-use_sl-B_enc-B_rec_fix-B_rec_cat1-B_rec_use1 dcmr/cfr/eeg/decode/logreg_pmvpa_r10/ use logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
+    * `dcmr-decode-context dcmr/cfr/cfr_data.csv dcmr/cfr/cfr_patterns.hdf5 dcmr/cfr/fits/v5/cmrs_fcf-loc-cat-use_sl-B_enc-B_rec_fix-B_rec_cat1-B_rec_use1 dcmr/cfr/eeg/decode/logreg_pmvpa_r10/ use logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
 
 * Classification statistics
   * `plot_class_context.ipynb`
