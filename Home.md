@@ -113,3 +113,14 @@ Set up a Python virtual environment on the computer or cluster you are running o
 * Classification statistics
   * `plot_class_context.ipynb`
   * `plot_class_eeg.ipynb`
+
+## Simulation analysis 4 (semantic context and retrieval)
+
+* Embed PEERS stimuli as universal sentence encoder (USE) vectors
+  * dcmr_embed_peers.py dcmr/peers/peers_data.csv dcmr/peers/peers_patterns.hdf5 dcmr/peers/peers_use.npz
+* Print commands to run parameter searches for all model variants
+* Print commands to run cross-validation for model comparison
+* Plot fitted behavior
+  * Run `plot_model_fit_sim4.ipynb`
+* Plot model comparison
+  * Run `plot_model_comp_sim4.ipynb`
