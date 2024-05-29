@@ -76,30 +76,35 @@ Get text for the 2015 version and copy just the improved articles:
 Set up a Python virtual environment on the computer or cluster you are running on. Edit the `.profile` file to activate your Python environment and define STUDYDIR to point to the main simulation directory (with a subdirectory called `cfr`). The `$STUDYDIR/cfr` directory must contain a `cfr_data.csv` file with free-recall data and a `cfr_patterns.hdf5` file with network weights for the model for each item. Fit results will be saved in `$STUDYDIR/cfr/fits/$fit/$model`, where `$fit` is specified when running the scripts and `$model` is constructed based on the model specification.
 
 * Print commands to run parameter searches for the 7 model variants
-  * `dcmr-plan-fit cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -n 5 -j 68 -r 50`
+  * `dcmr-plan-fit cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -n 5 -r 50`
+  * Note that the `-j` flag can be used to set multiple parallel jobs to use when running parameter searches.
 * Run cross-validation for model comparison purposes
-  * `dcmr-plan-xval cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -k session -n 5 -j 68`
+  * `dcmr-plan-xval cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -k session -n 5`
 * Make HTML reports for the fits
   * `models=$(echo cmrs_fcf-{loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use} | tr ' ' ,)`
   * `dcmr-plan-plot-fit cfr v5 $models`
 * Plot fitted behavior
-  * Run `plot_model_fit_sim1.ipynb`
+  * Run `sim1_model_fit.ipynb`
 * Plot model comparison
-  * Run `plot_model_comp_sim1.ipynb`
+  * Run `sim1_model_comp.ipynb`
 
 
 ## Simulation analysis 2 (context updating)
 
 * Context updating rate (beta) can vary between sublayers of context
-  * `dcmr-plan-fit cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50`
-  * `dcmr-plan-xval cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session`
+  * `dcmr-plan-fit cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -r 50`
+  * `dcmr-plan-xval cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -k session`
 * All combinations of restricted beta parameters for the distributed sublayers
   * `fixed=$(dcmr_restricted_models)`
-  * `dcmr-plan-fit cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -r 50 -f $fixed`
-  * `dcmr-plan-xval cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -j 68 -t 0.000010 -k session -f $fixed`
+  * `dcmr-plan-fit cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -r 50 -f $fixed`
+  * `dcmr-plan-xval cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -k session -f $fixed`
 * The MP16 model (context only has localist units, but item-item associations can influence recall)
-  * `dcmr-plan-fit cfr v5 loc cat-use --sublayers -n 5 -j 68 -t 0.000010 -r 50`
-  * `dcmr-plan-xval cfr v5 loc cat-use --sublayers -n 5 -j 68 -t 0.000010 -k session`
+  * `dcmr-plan-fit cfr v5 loc cat-use --sublayers -n 5 -t 0.000010 -r 50`
+  * `dcmr-plan-xval cfr v5 loc cat-use --sublayers -n 5 -t 0.000010 -k session`
+* Plot fitted behavior
+  * Run `sim2_model_fit.ipynb`
+* Plot model comparison
+  * Run `sim2_model_comp.ipynb`
 
 ## Simulation analysis 3 (decoding)
 
@@ -111,8 +116,8 @@ Set up a Python virtual environment on the computer or cluster you are running o
     * `dcmr-decode-context dcmr/cfr/cfr_data.csv dcmr/cfr/cfr_patterns.hdf5 dcmr/cfr/fits/v5/cmrs_fcf-loc-cat-use_sl-B_enc-B_rec_fix-B_rec_cat1-B_rec_use1 dcmr/cfr/eeg/decode/logreg_pmvpa_r10/ use logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
 
 * Classification statistics
-  * `plot_class_context.ipynb`
-  * `plot_class_eeg.ipynb`
+  * `sim3_class_context.ipynb`
+  * `sim3_class_eeg.ipynb`
 
 ## Simulation analysis 4 (semantic context and retrieval)
 
@@ -121,6 +126,6 @@ Set up a Python virtual environment on the computer or cluster you are running o
 * Print commands to run parameter searches for all model variants
 * Print commands to run cross-validation for model comparison
 * Plot fitted behavior
-  * Run `plot_model_fit_sim4.ipynb`
+  * Run `sim4_model_fit.ipynb`
 * Plot model comparison
-  * Run `plot_model_comp_sim4.ipynb`
+  * Run `sim4_model_comp.ipynb`
