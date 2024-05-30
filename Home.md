@@ -14,10 +14,12 @@
 * `pip install jupyterlab`
 * `pip install -m ipykernel install --user --name dcmr`
 
+### Set paths to data and results
+
+* `. .profile` - edit this to set the paths to results, figures, and model fits
 
 ### Launch Jupyter
 
-* `. .profile` - edit this to set the paths to results, figures, and model fits
 * `jupyter lab &`
 
 
