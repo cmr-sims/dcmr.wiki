@@ -76,16 +76,15 @@ Get text for the 2015 version and copy just the improved articles:
 Set up a Python virtual environment on the computer or cluster you are running on. Edit the `.profile` file to activate your Python environment and define STUDYDIR to point to the main simulation directory (with a subdirectory called `cfr`). The `$STUDYDIR/cfr` directory must contain a `cfr_data.csv` file with free-recall data and a `cfr_patterns.hdf5` file with network weights for the model for each item. Fit results will be saved in `$STUDYDIR/cfr/fits/$fit/$model`, where `$fit` is specified when running the scripts and `$model` is constructed based on the model specification.
 
 * Print commands to run parameter searches for the 7 model variants.
-  * `dcmr-plan-fit cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -n 5 -r 50`
+  * `dcmr-plan 1 fit $jobs` to print commands to run the fit for simulation analysis 1 with `$jobs` parallel threads. If `$jobs` is omitted, subjects will be fit in serial.
   * Because researchers have different computational resources available for running code, this just prints out the commands you need to run (one line per command), but does not run them. Commands on different lines may be run in parallel. This allows for flexibility in how you want to execute the code. 
     * If running parameter searches for different models in parallel, each command could be run on a different compute node of a cluster.
-    * To run parameter searches for different models in serial, direct the command output to a file (e.g., `dcmr-plan-fit ... > sim1_fit.sh`) then run it using Bash (e.g., `bash sim1_fit.sh`). Running in serial will take a long time.
-  * Regardless of whether parameter searches for different models are run in parallel or in serial, the `-j` flag can be used to set multiple parallel threads on a computer to run parameter searches for multiple subjects and search replications in parallel.
+    * To run parameter searches for different models in serial, direct the command output to a file (e.g., `dcmr-plan 1 fit > sim1_fit.sh`) then run it using Bash (e.g., `bash sim1_fit.sh`). Running in serial will take a long time.
+  * Regardless of whether parameter searches for different models are run in parallel or in serial, setting the `$jobs` input makes it possible to use multiple parallel threads on a computer to run parameter searches for multiple subjects and search replications in parallel.
 * Run cross-validation for model comparison purposes
-  * `dcmr-plan-xval cfr v5 loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use none --sublayers -t 0.000010 -k session -n 5`
+  * `dcmr-plan 1 xval $jobs`
 * Make HTML reports for the fits
-  * `models=$(echo cmrs_fcf-{loc,cat,use,loc-cat,loc-use,cat-use,loc-cat-use} | tr ' ' ,)`
-  * `dcmr-plan-plot-fit cfr v5 $models`
+  * `dcmr-plan 1 plot`
 * Plot fitted behavior
   * Run `sim1_model_fit.ipynb`
 * Plot model comparison
