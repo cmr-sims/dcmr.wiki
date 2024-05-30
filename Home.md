@@ -93,16 +93,14 @@ Set up a Python virtual environment on the computer or cluster you are running o
 
 ## Simulation analysis 2 (context updating)
 
-* Context updating rate (beta) can vary between sublayers of context
-  * `dcmr-plan-fit cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -r 50`
-  * `dcmr-plan-xval cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -k session`
-* All combinations of restricted beta parameters for the distributed sublayers
-  * `fixed=$(dcmr_restricted_models)`
-  * `dcmr-plan-fit cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -r 50 -f $fixed`
-  * `dcmr-plan-xval cfr v5 loc-cat-use none --sublayers -p B_enc-B_rec -n 5 -t 0.000010 -k session -f $fixed`
-* The MP16 model (context only has localist units, but item-item associations can influence recall)
-  * `dcmr-plan-fit cfr v5 loc cat-use --sublayers -n 5 -t 0.000010 -r 50`
-  * `dcmr-plan-xval cfr v5 loc cat-use --sublayers -n 5 -t 0.000010 -k session`
+This analysis includes model variants where context updating rate (beta) can vary between sublayers of context, combinations of restricted beta parameters (i.e., non-integrative context sublayers), and the MP16 model where context only has item-unique units, but semantic item-item associations can influence recall.
+
+* Fit model variants
+  * `dcmr-plan 2 fit $jobs`
+* Run cross-validation
+  * `dcmr-plan 2 xval $jobs`
+* Plot model fits
+  * `dcmr-plan 2 plot`
 * Plot fitted behavior
   * Run `sim2_model_fit.ipynb`
 * Plot model comparison
