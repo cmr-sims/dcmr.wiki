@@ -20,9 +20,11 @@ Using uv:
 * In the terminal, in the main directory: `uv sync`
 * `uv run ipython kernel install --user --env VIRTUAL_ENV "$(pwd)/.venv" --name=dcmr`
 
+When using `uv`, the Python environment will be fully specified based on the `uv.lock` file. Script commands shown below may have `uv run` prepended to them to ensure they are run in the uv-managed environment. Alternatively, you can manually activate the virtual environment before running shell scripts; for example, on macOS and Linux, run `. .venv/bin/activate` to activate the environment (sourcing `.profile` will also activate the environment).
+
 ### Set paths to data and results
 
-* `. .profile` - edit this to set the paths to results, figures, and model fits
+* `. .profile` - edit the `.profile` file to set the paths to results, figures, and model fits
 
 ### Launch Jupyter
 
