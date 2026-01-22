@@ -6,6 +6,7 @@
 
 ### Install scripts
 
+Using Conda:
 * `conda create -n dcmr python=3.10`
 * `conda activate dcmr`
 * `git clone git@github.com:cmr-sims/dcmr.git`
@@ -13,6 +14,11 @@
 * `pip install -e .`
 * `pip install jupyterlab`
 * `pip install -m ipykernel install --user --name dcmr`
+
+Using uv:
+* Clone the code project
+* In the terminal, in the main directory: `uv sync`
+* `uv run ipython kernel install --user --env VIRTUAL_ENV "$(pwd)/.venv" --name=dcmr`
 
 ### Set paths to data and results
 
