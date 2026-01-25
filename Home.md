@@ -81,29 +81,39 @@ Get text for the 2015 version and copy just the improved articles:
 * Run `plot_sem.ipynb` to create plots illustrating the semantic similarity model and sample weight matrices
 
 
-## Simulation analysis 1 (components of context)
+## Simulation analysis 1
 
 Set up a Python virtual environment on the computer or cluster you are running on. Edit the `.profile` file to activate your Python environment and define STUDYDIR to point to the main simulation directory (with a subdirectory called `cfr`). The `$STUDYDIR/cfr` directory must contain a `cfr_data.csv` file with free-recall data and a `cfr_patterns.hdf5` file with network weights for the model for each item. Fit results will be saved in `$STUDYDIR/cfr/fits/$fit/$model`, where `$fit` is specified when running the scripts and `$model` is constructed based on the model specification.
 
-* Print commands to run parameter searches for the 7 model variants.
-  * `dcmr-plan 1 fit $jobs` to print commands to run the fit for simulation analysis 1 with `$jobs` parallel threads. If `$jobs` is omitted, subjects will be fit in serial.
-  * Because researchers have different computational resources available for running code, this just prints out the commands you need to run (one line per command), but does not run them. Commands on different lines may be run in parallel. This allows for flexibility in how you want to execute the code. 
-    * If running parameter searches for different models in parallel, each command could be run on a different compute node of a cluster.
-    * To run parameter searches for different models in serial, direct the command output to a file (e.g., `dcmr-plan 1 fit > sim1_fit.sh`) then run it using Bash (e.g., `bash sim1_fit.sh`). Running in serial will take a long time.
-  * Regardless of whether parameter searches for different models are run in parallel or in serial, setting the `$jobs` input makes it possible to use multiple parallel threads on a computer to run parameter searches for multiple subjects and search replications in parallel.
+### Fit model variants
+
+* `dcmr-plan-compose-switchboard --intercept --free-t --no-free-b --semantics context cfr fits fea -- '-n 5 -r 50 -j $jobs -t 0.00001`
+  * Set the `-j $jobs` flag to run using parallel threads. For example, `-j 4` indicates that 4 cores should be used to run the search
+* Because researchers have different computational resources available for running code, this just prints out the commands you need to run (one line per command), but does not run them. Commands on different lines may be run in parallel. This allows for flexibility in how you want to execute the code. 
+  * If running parameter searches for different models in parallel, each command could be run on a different compute node of a cluster.
+  * To run parameter searches for different models in serial, direct the command output to a file (e.g., `dcmr-plan 1 fit > sim1_fit.sh`) then run it using Bash (e.g., `bash sim1_fit.sh`). Running in serial will take a long time.
+* Regardless of whether parameter searches for different models are run in parallel or in serial, setting the `$jobs` input makes it possible to use multiple parallel threads on a computer to run parameter searches for multiple subjects and search replications in parallel.
+
+Old commands running one step at a time:
+* `dcmr-plan 1 fit $jobs` to print commands to run the fit for simulation analysis 1 with `$jobs` parallel threads. If `$jobs` is omitted, subjects will be fit in serial.
 * Run cross-validation for model comparison purposes
   * `dcmr-plan 1 xval $jobs`
 * Make HTML reports for the fits
   * `dcmr-plan 1 plot`
+
+### Analyze model results
+
 * Plot fitted behavior
   * Run `sim1_model_fit.ipynb`
 * Plot model comparison
   * Run `sim1_model_comp.ipynb`
 
 
-## Simulation analysis 2 (context updating)
+## Simulation analysis 2
 
 This analysis includes model variants where context updating rate (beta) can vary between sublayers of context, combinations of restricted beta parameters (i.e., non-integrative context sublayers), and the MP16 model where context only has item-unique units, but semantic item-item associations can influence recall.
+
+### Fit model variants
 
 * Fit model variants
   * `dcmr-plan 2 fit $jobs`
@@ -111,6 +121,9 @@ This analysis includes model variants where context updating rate (beta) can var
   * `dcmr-plan 2 xval $jobs`
 * Plot model fits
   * `dcmr-plan 2 plot`
+
+### Analyze model results
+
 * Plot fitted behavior
   * Run `sim2_model_fit.ipynb`
 * Plot model comparison
@@ -119,6 +132,13 @@ This analysis includes model variants where context updating rate (beta) can var
 
 ## Simulation analysis 3 (decoding)
 
+### Fit model variants
+
+* Commands to run switchboard model fitting, cross-validation, and report generation
+  * `dcmr-plan-compose-switchboard --intercept --free-t --free-b cfr switchboard sem-dis-sub -- '-n 5 -r 50 -j 24 -t 0.00001'`
+
+### Run pattern classification
+
 * Classification
   * Aperture-format pattern MAT-files were exported to a simpler pair of files, `sub-XXX_events.csv` and `sub-XXX_pattern.txt`. The CSV file can then be read into a Pandas DataFrame and the text file can be read into a numpy array. I don't know what script I used to do this. But it would have involved loading each pattern, using something like `get_dim(pat.dim, 'ev')` to get the events, converting to Psifr format, and writing them out. Saving the pattern would just involve accessing the pattern using something like `get_pattern(pat)` and writing using the Matlab save function.
   * EEG pattern classification cross-validation to get classifier evidence for each category on each trial:
@@ -126,12 +146,31 @@ This analysis includes model variants where context updating rate (beta) can var
   * Context pattern classification based on USE sublayer (including the same events included in the EEG data):
     * `dcmr-decode-context dcmr/cfr/cfr_data.csv dcmr/cfr/cfr_patterns.hdf5 dcmr/cfr/fits/v5/cmrs_fcf-loc-cat-use_sl-B_enc-B_rec_fix-B_rec_cat1-B_rec_use1 dcmr/cfr/eeg/decode/logreg_pmvpa_r10/ use logreg_pmvpa_r10 -n 4 -l range -c plogreg -C 0.1`
 
+### Analyze results
+
 * Classification statistics
   * `sim3_class_context.ipynb`
   * `sim3_class_eeg.ipynb`
 
 
-## Simulation analysis 4 (semantic context and retrieval)
+## Simulation analysis 4
+
+### Fit model variants
+
+* Commands to run switchboard model fitting, cross-validation, and report generation
+  * `dcmr-plan-compose-switchboard --intercept --free-t --free-b cfr switchboard sem-dis-sub -- '-n 5 -r 50 -j 24 -t 0.00001'`
+
+### Analyze results
+
+* Classification statistics
+  * `sim4_class.ipynb`
+* Model comparison
+  * `sim4_model_comp.ipynb`
+* Fitted behavior
+  * `sim4_model_fit.ipynb`
+
+
+## Simulation analysis 5
 
 * Embed PEERS stimuli as universal sentence encoder (USE) vectors
   * `dcmr_embed_peers.py dcmr/peers/peers_data.csv dcmr/peers/peers_patterns.hdf5 dcmr/peers/peers_use.npz`
