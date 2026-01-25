@@ -151,7 +151,12 @@ This analysis includes model variants where context updating rate (beta) can var
 * Classification statistics
   * `sim3_class_context.ipynb`
   * `sim3_class_eeg.ipynb`
-
+* Model comparison
+  * `sim3_model_comp.ipynb`
+* Fitted behavior
+  * `sim3_model_fit.ipynb`
+* Model visualization
+  * `sim3_schematic.ipynb`
 
 ## Simulation analysis 4
 
@@ -175,12 +180,14 @@ This analysis includes model variants where context updating rate (beta) can var
 * Embed PEERS stimuli as universal sentence encoder (USE) vectors
   * `dcmr_embed_peers.py dcmr/peers/peers_data.csv dcmr/peers/peers_patterns.hdf5 dcmr/peers/peers_use.npz`
 * Print commands to run fits
-  * `dcmr-plan 4 fit $jobs`
+  * `dcmr-plan 5 fit $jobs`
 * Print commands to run cross-validation for model comparison
-  * `dcmr-plan 4 xval $jobs`
+  * `dcmr-plan 5 xval $jobs`
 * Plot fits
-  * `dcmr-plan 4 plot`
+  * `dcmr-plan 5 plot`
 * Plot fitted behavior
-  * Run `sim4_model_fit.ipynb`
+  * Run `sim5_model_fit.ipynb`
 * Plot model comparison
-  * Run `sim4_model_comp.ipynb`
+  * Run `sim5_model_comp.ipynb`
+* Sample semantic similarity plots for schematic
+  * `sim5_schematic.ipynb`
