@@ -177,6 +177,8 @@ This analysis includes model variants where context updating rate (beta) can var
 
 ## Simulation analysis 5
 
+### Fit model variants
+
 * Embed PEERS stimuli as universal sentence encoder (USE) vectors
   * `dcmr_embed_peers.py dcmr/peers/peers_data.csv dcmr/peers/peers_patterns.hdf5 dcmr/peers/peers_use.npz`
 * Print commands to run fits
@@ -185,6 +187,9 @@ This analysis includes model variants where context updating rate (beta) can var
   * `dcmr-plan 5 xval $jobs`
 * Plot fits
   * `dcmr-plan 5 plot`
+
+### Analyze results
+
 * Plot fitted behavior
   * Run `sim5_model_fit.ipynb`
 * Plot model comparison
