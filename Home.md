@@ -130,7 +130,7 @@ This analysis includes model variants where context updating rate (beta) can var
   * Run `sim2_model_comp.ipynb`
 
 
-## Simulation analysis 3 (decoding)
+## Simulation analysis 3
 
 ### Fit model variants
 
